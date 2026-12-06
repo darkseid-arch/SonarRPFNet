@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "Please cite the RPFNet paper when using this software."
+title: "RPFNet: Recurrent Pyramid Frequency Feature Fusion Network"
+type: software
+authors:
+  - family-names: Wang
+    given-names: Zhen
+  - family-names: Zhang
+    given-names: Shanwen
+  - family-names: Zhang
+    given-names: Chuanlei
+  - family-names: Wang
+    given-names: Buhong
+preferred-citation:
+  type: article
+  title: "RPFNet: Recurrent Pyramid Frequency Feature Fusion Network for Instance Segmentation in Side-Scan Sonar Images"
+  authors:
+    - family-names: Wang
+      given-names: Zhen
+    - family-names: Zhang
+      given-names: Shanwen
+    - family-names: Zhang
+      given-names: Chuanlei
+    - family-names: Wang
+      given-names: Buhong
+  journal: "IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing"
+  year: 2023
+  doi: 10.1109/JSTARS.2023.3266383
