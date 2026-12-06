@@ -2,7 +2,7 @@
 
 PyTorch code accompanying **RPFNet: Recurrent Pyramid Frequency Feature Fusion Network for Instance Segmentation in Side-Scan Sonar Images**.
 
-> Zhen Wang, Shanwen Zhang, Chuanlei Zhang and Buhong Wang. IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing, 2023. DOI: [10.1109/JSTARS.2023.3266383](https://doi.org/10.1109/JSTARS.2023.3266383).
+> Zhen Wang, Shanwen Zhang, Chuanlei Zhang and Buhong Wang. IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing, 2023.
 
 [Overview](#overview) | [Demo](#interactive-demo) | [Method](#method) | [Installation](#installation) | [Data Preparation](#data-preparation) | [Training](#training) | [Evaluation](#evaluation) | [Inference](#inference) | [Repository Structure](#repository-structure) | [Validation](#validation) | [Citation](#citation) | [License](#license)
 
