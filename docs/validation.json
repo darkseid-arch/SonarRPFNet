@@ -1,0 +1,148 @@
+{
+  "date": "2026-12-06",
+  "device": "cpu",
+  "tests": {
+    "passed": 17,
+    "seconds": 23.46,
+    "warning_source": "pycocotools mask decoder / NumPy copy keyword",
+    "warnings": 39
+  },
+  "paper_forward": {
+    "python": "3.12.16",
+    "torch": "2.5.1+cpu",
+    "torchvision": "0.20.1+cpu",
+    "numpy": "2.3.5",
+    "pillow": "13.0.0",
+    "parameters": 111259303,
+    "checks": [
+      {
+        "size": 128,
+        "semantic_shape": [
+          1,
+          5,
+          128,
+          128
+        ],
+        "polar_shapes": [
+          [
+            1,
+            36,
+            16,
+            16
+          ],
+          [
+            1,
+            36,
+            8,
+            8
+          ],
+          [
+            1,
+            36,
+            4,
+            4
+          ],
+          [
+            1,
+            36,
+            2,
+            2
+          ],
+          [
+            1,
+            36,
+            1,
+            1
+          ]
+        ],
+        "seconds": 0.342
+      },
+      {
+        "size": 256,
+        "semantic_shape": [
+          1,
+          5,
+          256,
+          256
+        ],
+        "polar_shapes": [
+          [
+            1,
+            36,
+            32,
+            32
+          ],
+          [
+            1,
+            36,
+            16,
+            16
+          ],
+          [
+            1,
+            36,
+            8,
+            8
+          ],
+          [
+            1,
+            36,
+            4,
+            4
+          ],
+          [
+            1,
+            36,
+            2,
+            2
+          ]
+        ],
+        "seconds": 0.76
+      }
+    ]
+  },
+  "demo": {
+    "mode": "synthetic",
+    "seed": 7,
+    "training_steps": 80,
+    "classes": [
+      "elongated_object",
+      "compact_object"
+    ],
+    "size": 96,
+    "model_config": {
+      "num_classes": 2,
+      "backbone": "tiny",
+      "channels": 32,
+      "pyramid_depth": 3,
+      "recurrent_steps": 2,
+      "head_depth": 2,
+      "pretrained": false,
+      "use_low": true,
+      "use_high": true,
+      "use_rram": true
+    },
+    "score_threshold": 0.05,
+    "instances": 2,
+    "seconds": 22.488,
+    "torch": "2.5.1+cpu",
+    "device": "cpu",
+    "interpretation": "Procedurally generated scenes with two synthetic object classes. All model parameters are trained briefly. This is a software demonstration, not real-sonar accuracy or paper-table results."
+  },
+  "demo_first_loss": {
+    "classification": 1.2586607933044434,
+    "centerness": 0.6522839665412903,
+    "polar": 0.599008321762085,
+    "angle": 66.55152893066406,
+    "semantic": 0.6970884799957275,
+    "total": 16.51734733581543
+  },
+  "demo_last_loss": {
+    "classification": 0.11074686050415039,
+    "centerness": 0.22436949610710144,
+    "polar": 0.07288220524787903,
+    "angle": 17.705923080444336,
+    "semantic": 0.14386461675167084,
+    "total": 4.093047618865967
+  }
+}
