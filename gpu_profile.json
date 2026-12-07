@@ -1,0 +1,29 @@
+{
+  "commands": {
+    "train": [
+      "run.py",
+      "train",
+      "--config",
+      "{root}/gpu_config.json"
+    ],
+    "validate": [
+      "run.py",
+      "evaluate",
+      "--size",
+      "128"
+    ],
+    "predict": [
+      "run.py",
+      "predict",
+      "--size",
+      "128"
+    ]
+  },
+  "batch": 2,
+  "size": 128,
+  "repository": "SonarRPFNet",
+  "status": "Static review only; GPU/model execution was not performed for this update.",
+  "default_device": "cuda:0",
+  "precision_default": "fp32",
+  "full_model": true
+}

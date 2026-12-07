@@ -42,6 +42,10 @@ The 36 initial angles are 5, 15, ..., 355 degrees. Angular offsets are bounded t
 
 Equation mappings, routing, target assignment and configuration choices are documented in [IMPLEMENTATION.md](IMPLEMENTATION.md). The paper does not specify every layer width, assignment rule or loss weight; the release exposes these choices explicitly.
 
+## GPU training and validation
+
+See [GPU.md](GPU.md) for CUDA wheel installation, device diagnostics, dataset requirements, smaller-batch starting profiles, training/validation commands and memory troubleshooting. The shared entry points are `python gpu.py doctor`, `python gpu.py train ...` and `python gpu.py validate ...`. This GPU update was statically reviewed; no local model training or GPU execution was performed.
+
 ## Installation
 
 Use Python 3.10+ and a matching PyTorch/TorchVision pair. The completed CPU checks used Python 3.12.16, PyTorch 2.5.1 and TorchVision 0.20.1.

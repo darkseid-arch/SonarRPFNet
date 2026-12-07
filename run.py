@@ -9,6 +9,7 @@ import random
 import numpy as np
 from PIL import Image
 import torch
+from gpu_runtime import Precision, floats, require_device
 from torch.utils.data import DataLoader
 
 from rpfnet import ModelConfig, RPFNet
@@ -57,7 +58,8 @@ def train(args):
     size = training.get("size", 128)
     if min(epochs, batch_size) < 1 or args.workers < 0:
         raise ValueError("Epochs/batch size must be positive; workers must be nonnegative")
-    device = choose_device(args.device)
+    device = require_device(args.device)
+    precision = Precision(device, getattr(args, "precision", "fp32"))
     output = Path(args.output)
     output.mkdir(parents=True, exist_ok=True)
     if (output / "last.pt").exists() and not args.resume:
@@ -69,9 +71,9 @@ def train(args):
         raise ValueError("Model class count differs from the annotation categories")
     generator = torch.Generator().manual_seed(seed)
     train_loader = DataLoader(training_data, batch_size=batch_size, shuffle=True, num_workers=args.workers,
-                              collate_fn=collate, generator=generator, worker_init_fn=worker_seed)
+                              collate_fn=collate, generator=generator, worker_init_fn=worker_seed, pin_memory=device.type == "cuda")
     val_loader = DataLoader(validation_data, batch_size=batch_size, num_workers=args.workers,
-                            collate_fn=collate, worker_init_fn=worker_seed)
+                            collate_fn=collate, worker_init_fn=worker_seed, pin_memory=device.type == "cuda")
     resume = torch.load(args.resume, map_location="cpu", weights_only=True) if args.resume else None
     model = RPFNet(replace(model_config, pretrained=False) if resume else model_config).to(device)
     criterion = RPFNetLoss(loss_config)
@@ -98,6 +100,7 @@ def train(args):
         optimizer.load_state_dict(resume["optimizer"])
         start, best = resume["epoch"] + 1, resume["best_validation_loss"]
         restore_random_state(resume["random_state"], generator)
+        precision.restore(resume)
     signature = {"images": str(Path(args.images).resolve()), "train": str(Path(args.train).resolve()),
                  "val": str(Path(args.val).resolve()), "size": size, "repeat": training_data.repeat,
                  "batch_size": batch_size, "epochs": epochs, "workers": args.workers, "training": training}
@@ -114,14 +117,14 @@ def train(args):
             totals, count = {}, 0
             for images, targets in loader:
                 with torch.set_grad_enabled(phase == "train"):
-                    losses = criterion(model(images.to(device)), targets)
+                    with precision.autocast():
+                        prediction = model(images.to(device))
+                    losses = criterion(floats(prediction), targets)
                     if not torch.isfinite(losses["total"]):
                         raise FloatingPointError(f"Nonfinite loss in {phase}, epoch {epoch + 1}")
                     if phase == "train":
                         optimizer.zero_grad(set_to_none=True)
-                        losses["total"].backward()
-                        torch.nn.utils.clip_grad_norm_(model.parameters(), training.get("grad_clip", 10.), error_if_nonfinite=True)
-                        optimizer.step()
+                        precision.backward_step(losses["total"], optimizer, model.parameters(), training.get("grad_clip", 10.))
                 for name, value in losses.items():
                     if isinstance(value, torch.Tensor):
                         totals[name] = totals.get(name, 0.) + value.detach().item() * len(images)
@@ -132,7 +135,7 @@ def train(args):
         checkpoint = {"model": model.state_dict(), "model_config": model_config.to_dict(), "loss_config": loss_config.to_dict(),
                       "optimizer": optimizer.state_dict(), "epoch": epoch, "best_validation_loss": best,
                       "classes": training_data.names, "category_ids": training_data.category_ids,
-                      "training_signature": signature, "random_state": random_state(generator)}
+                      "training_signature": signature, "random_state": random_state(generator), **precision.state()}
         atomic_save(checkpoint, output / "last.pt")
         if improved:
             atomic_save(checkpoint, output / "best.pt")
@@ -192,6 +195,7 @@ def main():
     train_parser.add_argument("--epochs", type=int)
     train_parser.add_argument("--batch-size", type=int)
     train_parser.add_argument("--workers", type=int, default=0)
+    train_parser.add_argument("--precision", choices=["fp32", "fp16", "bf16"], default="fp32")
     for name in ("evaluate", "predict"):
         sub = commands.add_parser(name)
         sub.add_argument("--checkpoint", required=True)

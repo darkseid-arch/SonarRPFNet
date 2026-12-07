@@ -1,0 +1,34 @@
+{
+  "model": {
+    "num_classes": 5,
+    "backbone": "resnet50",
+    "channels": 256,
+    "pyramid_depth": 4,
+    "recurrent_steps": 2,
+    "head_depth": 4,
+    "pretrained": false
+  },
+  "loss": {
+    "focal_alpha": 0.25,
+    "focal_gamma": 0.2,
+    "lambda_center": 1.0,
+    "lambda_mask": 1.0,
+    "lambda_angle": 0.2,
+    "lambda_semantic": 1.0,
+    "center_radius": 1.5,
+    "crop_padding": 4,
+    "roi_source": "predicted"
+  },
+  "training": {
+    "epochs": 100,
+    "batch_size": 2,
+    "size": 128,
+    "repeat": 8,
+    "lr": 0.0001,
+    "final_lr": 1e-06,
+    "constant_epochs": 20,
+    "weight_decay": 0.0,
+    "grad_clip": 10.0,
+    "seed": 42
+  }
+}
